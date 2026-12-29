@@ -1,0 +1,7 @@
+:root{
+--g1:radial-gradient(64% 36% at 50% 8%,#14030c 30%,#14030c00),linear-gradient(#dc3a24 20%,#e8432a 55%,#f08a4b 92%);
+--g2:radial-gradient(22% 26% at 84% 14%,#9a46ff,#7a3cff00),radial-gradient(28% 28% at 76% 22%,#6a35ff 15%,#6a35ff00),radial-gradient(24% 20% at 64% 32%,#4a39b4cc,#4a39b400),radial-gradient(70% 55% at 25% 15%,#f0ee55,#f0ee5500),linear-gradient(#b5e045,#a6dc45);
+--g3:radial-gradient(66% 46% at 50% 100%,#8df094 52%,#86ea8c00),linear-gradient(#061a08 25%,#3b7a44 100%);
+--g4:radial-gradient(34% 32% at 4% 6%,#050f05 30%,#050f0500),radial-gradient(34% 30% at 100% 92%,#050f05 25%,#050f0500),radial-gradient(38% 36% at 66% 30%,#de66cf,#d96bd000),radial-gradient(38% 34% at 34% 66%,#de66cfcc,#d96bd000),linear-gradient(#7cc8ee,#7cc8ee);
+--g5:radial-gradient(46% 38% at 50% 40%,#17030f 22%,#5f2f95 66%,#6a35a000),linear-gradient(#e07fd8,#d98ae0);
+--g6:radial-gradient(54% 13% at 50% 40%,#a9dcff 30%,#4a62f0 72%,#20208f00),radial-gradient(90% 42% at 50% 40%,#2a2ac0,#20208f00),linear-gradient(#1a2c50,#20208f 40%,#14204a)}

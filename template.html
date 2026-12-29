@@ -2,139 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Veroll Sterling | Films, photography, apps</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}} | Films, photography, apps</title>
 <meta name="description" content="Everything I make in one place: videos, photography, editing tools, Melotwin and live streams.">
-<meta name="theme-color" content="#262329">
-<meta property="og:title" content="Veroll Sterling">
+<meta name="theme-color" content="#161616">
+<meta property="og:title" content="{{NAME}}">
 <meta property="og:description" content="Videos, photography, editing tools and apps. {{TOTAL}} followers.">
-<meta property="og:image" content="{{URL}}img/share.jpg">
-<meta property="og:url" content="{{URL}}">
-<link rel="canonical" href="{{URL}}">
+<meta property="og:image" content="https://links.fairprospect.de/img/share.jpg">
+<meta property="og:url" content="https://links.fairprospect.de/">
+<link rel="canonical" href="https://links.fairprospect.de/">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--bg:#262329;--card:#343038;--ink:#f7f4f1;--soft:#bdb6bf;--yellow:#efe15a;--blue:#1603a6;--g:18px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-main,footer{max-width:560px;margin:auto}
-h1,h2,.sum b,.soc b{font-stretch:118%;font-weight:850;letter-spacing:-.025em;line-height:1}
-.hero{position:relative}
-.hero img{aspect-ratio:1/1.02;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(#000 62%,transparent 99%);mask:linear-gradient(#000 62%,transparent 99%)}
-.hero button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px}
-button{font:600 15px Archivo,system-ui,sans-serif;color:var(--ink);background:#262329cc;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
-.id{padding:0 var(--g);margin-top:-34px;position:relative}
-h1{font-size:clamp(34px,10.7vw,60px);margin:0}
-.id p{margin:10px 0 0;font-size:17px;color:var(--soft)}
-.sum{display:flex;align-items:baseline;gap:10px;padding:26px var(--g) 12px}
-.sum b{flex:none;font-size:clamp(46px,15.5vw,84px);color:var(--yellow)}
-.sum span{font-size:17px;line-height:1.2}
-.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 var(--g)}
-.soc a{background:var(--card);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr auto;align-items:center}
-.soc b{font-size:25px}.soc span{color:var(--soft);font-size:15px;margin-top:3px}
-.soc svg{width:24px;fill:var(--ink);grid-area:1/2/3/3}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);margin-top:20px;padding:calc(10px + env(safe-area-inset-top)) var(--g) 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px}
-section{padding:36px 0 0}
-h2{font-size:30px;margin:0 var(--g) 6px}
-section>p{margin:0 var(--g) 16px;color:var(--soft)}
-.ch{margin-bottom:30px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px var(--g);min-height:56px}
-.row span{display:grid}.row b{font-size:18px}small{font-size:15px;color:var(--soft)}
-em{font-style:normal;font-weight:650;font-size:15px;flex:none;color:var(--yellow)}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);padding:0 var(--g);scrollbar-width:none}
-.strip>*{flex:none;scroll-snap-align:start}
-.vid{display:block;width:230px}.vid.tall{width:150px}
-.vid.big{width:auto;margin:0 var(--g) 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 var(--g)}.grid .vid{width:auto}
-.cards .vid{width:70%;scroll-snap-align:center}
-.pic{display:block;position:relative;border-radius:14px;overflow:hidden;background:var(--card);aspect-ratio:16/9}
-.tall .pic{aspect-ratio:9/16}
-.pic img,.pic iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
-.pic:after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23262329' d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/24px no-repeat}
-.on .pic:after{display:none}
-.vid b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.3;margin-top:8px}
-.big b{font-size:18px}
-.photos a{width:62%;max-width:300px}.photos img{aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin:14px var(--g) 0;border-radius:16px;background:var(--ink);color:#262329;font-weight:700;font-size:17px;text-align:center}
-.blue{background:var(--blue);margin-top:44px;padding:32px 0}
-.blue p,.blue small{color:#d3cfff}
-.shop a{width:200px;display:grid}.shop img{border-radius:14px;margin-bottom:9px;box-shadow:0 0 0 1px #ffffff40}
-.shop b{font-size:17px}
-.app{display:flex;align-items:center;gap:16px;margin:0 var(--g);padding:16px;border-radius:20px;background:var(--card)}
-.app img{width:76px;border-radius:18px}.app span{display:grid;gap:2px}.app b{font-size:20px}
-.list a{border-bottom:1px solid #4a454f}
-footer{padding:44px var(--g) calc(30px + env(safe-area-inset-bottom));display:flex;gap:4px 20px;flex-wrap:wrap;color:var(--soft);font-size:15px}
-footer a{padding:12px 0;text-decoration:underline;text-underline-offset:3px}
-@media(min-width:620px){body{background:#1b191e}main{background:var(--bg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="glow.css?{{V}}"><link rel="stylesheet" href="page.css?{{V}}">
 </head>
 <body>
-<main>
-<header>
-<div class="hero"><img src="img/veroll.webp" alt="Veroll Sterling holding a finger to the lips" width="1000" height="1000" fetchpriority="high"><button id="share">Share</button></div>
-<div class="id"><h1>Veroll Sterling</h1><p>I travel, film, photograph and build apps.</p></div>
-<div class="sum"><b>{{TOTAL}}</b><span>followers<br>across my channels</span></div>
-<div class="soc">{{SOCIALS}}</div>
-</header>
-<nav aria-label="Sections"><a href="#videos">Videos</a><a href="#photos">Photography</a><a href="#shop">Shop</a><a href="#melotwin">Melotwin</a><a href="#gaming">Gaming</a><a href="#contact">Contact</a></nav>
-
-<section id="videos"><h2>Videos</h2>
-{{CHANNELS}}
-</section>
-
-<section id="photos" style="padding-top:6px"><h2>Photography</h2><p>Portraits, weddings, food and travel by my studio, Fair Prospect.</p>
-<div class="strip photos">{{PHOTOS}}</div>
-<a class="btn" href="https://www.fairprospect.de/en/photography" data-t="fotografie" target="_blank" rel="noopener">See my photography</a>
-<div class="list" style="margin-top:8px"><a class="row" href="https://www.instagram.com/fairprospect/" data-t="instagram-fairprospect" target="_blank" rel="noopener"><span><b>@fairprospect</b><small>Photography on Instagram</small></span><em>Follow</em></a></div>
-</section>
-
-<section id="shop" class="blue"><h2>Sapphire</h2><p>The tools I edit with, made by me.</p>
-<div class="strip shop">{{SHOP}}</div>
-<a class="btn" href="https://www.fairprospect.de/en/shop" data-t="shop" target="_blank" rel="noopener">Open the shop</a>
-</section>
-
-<section id="melotwin"><h2 style="margin-bottom:16px">My app</h2>
-<a class="app" href="https://www.melotwin.com/" data-t="melotwin" target="_blank" rel="noopener"><img src="img/melotwin.webp" alt="" width="240" height="240" loading="lazy"><span><b>Melotwin</b><small>Find people who love the same music as you.</small></span></a>
-</section>
-
-<section id="gaming"><h2>Gaming</h2>
-<div class="list"><a class="row" href="https://www.twitch.tv/rollingcalf" data-t="twitch" target="_blank" rel="noopener"><span><b>rollingcalf</b><small>Live on Twitch</small></span><em>Watch</em></a>
-<a class="row" href="https://www.instagram.com/rollingcalf.ttv/" data-t="instagram-gaming" target="_blank" rel="noopener"><span><b>@rollingcalf.ttv</b><small>Gaming on Instagram</small></span><em>Follow</em></a></div>
-</section>
-
-<section id="contact"><h2>Work with me</h2><p>Shoots, videos and collaborations.</p>
-<a class="btn" style="background:var(--yellow)" href="mailto:info@fairprospect.de" data-t="email">info@fairprospect.de</a>
-</section>
-</main>
-<footer><a href="https://www.fairprospect.de/impressum">Impressum</a><a href="privacy.html">Privacy</a></footer>
+<div id="box">{{HTML}}</div>
+<script type="application/json" id="cfg">{{CFG}}</script>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="page.js?{{V}}"></script>
 <script>
 {
-const live=location.hostname!=='localhost'
+const box=document.getElementById('box'),read=i=>JSON.parse(document.getElementById(i).textContent),data=read('data'),cfg=read('cfg')
+const preview=new URLSearchParams(location.search).has('preview'),head={'content-type':'application/json',apikey:VL.key}
+VL.mount(box,cfg,data,true)
+if(preview)addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.cfg){const y=scrollY;VL.mount(box,e.data.cfg,data);scrollTo(0,y)}})
+// Neueste Änderungen aus dem Backend; ohne Antwort bleibt die gebaute Seite stehen
+else fetch(VL.api+'/rest/v1/site?id=eq.1&select=config',{headers:head}).then(r=>r.ok?r.json():[]).then(([r])=>{if(r&&JSON.stringify(r.config)!==JSON.stringify(cfg))VL.mount(box,r.config,data)}).catch(()=>{})
+const live=!preview&&location.hostname==='links.fairprospect.de'
 const ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''
 const source=(new URLSearchParams(location.search).get('utm_source')||ref||'direct').slice(0,60)
-const track=(kind,target)=>live&&fetch('https://oiwgfwiiczoqqqqeuxsi.supabase.co/rest/v1/rpc/track',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:'sb_publishable_oyx-n9xOvDpT87jxg1xfIA_lJXGK33P'},body:JSON.stringify({kind,target,source,mobile:matchMedia('(pointer:coarse)').matches})}).catch(()=>{})
+const track=(kind,target)=>live&&fetch(VL.api+'/rest/v1/rpc/track',{method:'POST',keepalive:true,headers:head,body:JSON.stringify({kind,target,source,mobile:matchMedia('(pointer:coarse)').matches})}).catch(()=>{})
 track('view','page')
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-t]');if(!a)return
   track('click',a.dataset.t)
   if(!a.dataset.yt||e.metaKey||e.ctrlKey)return
   e.preventDefault()
-  document.querySelectorAll('.pic iframe').forEach(f=>{f.closest('.vid').classList.remove('on');f.replaceWith(f.old)})
-  const pic=a.querySelector('.pic'),f=document.createElement('iframe')
+  document.querySelectorAll('.v iframe').forEach(f=>{f.closest('.v').classList.remove('on');f.replaceWith(f.old)})
+  const pic=a.querySelector('.p'),f=document.createElement('iframe')
   f.old=pic.firstChild;f.title=a.querySelector('b').textContent
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin'
   f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&playsinline=1'
   a.classList.add('on');pic.replaceChildren(f)
 })
-const b=document.getElementById('share')
-b.onclick=async()=>{const url=location.origin+location.pathname
-  try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share',2000)}}catch{}}
 }
 </script>
 </body>

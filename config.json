@@ -1,12 +1,144 @@
 {
-  "_hilfe": "layout pro YouTube-Kanal: player, carousel, cards, grid oder row. Instagram-Zahlen von Hand pflegen, der Rest kommt täglich automatisch.",
-  "url": "https://links.fairprospect.de/",
-  "followers": {
-    "instagram": { "veroll925": 1533, "fairprospect": 8572 }
+ "layout": "d6",
+ "color": "gm",
+ "font": "glitch",
+ "first": "Veroll",
+ "last": "Sterling",
+ "followers": "followers on all my channels",
+ "email": "info@fairprospect.de",
+ "photos": [
+  {
+   "img": "img/veroll-cut.webp",
+   "cut": true,
+   "on": true
   },
-  "channels": [
-    { "id": "UCB2aloydMFoZWDIXXyGspOQ", "key": "vlog", "name": "Veroll Sterling", "url": "https://www.youtube.com/@Veroll925", "text": "Travel films, concerts and how I work", "layout": "player" },
-    { "id": "UCamtNF0oPaaxSamStcWI5fQ", "key": "wissen", "name": "Wissen Laboratory", "url": "https://www.youtube.com/@wissenlaboratory", "text": "Science in under a minute", "layout": "carousel" },
-    { "id": "UC0h0OTgbfOrqC5mtMm1_6Iw", "key": "unfiltered", "name": "Veroll Unfiltered", "url": "https://www.youtube.com/@verollunfiltered", "text": "Stories, dating, honest opinions", "layout": "row" }
-  ]
+  {
+   "img": "img/veroll-mist.webp",
+   "cut": false,
+   "on": true
+  },
+  {
+   "img": "img/veroll-hands.webp",
+   "cut": false,
+   "on": true
+  }
+ ],
+ "accounts": [
+  {
+   "p": "youtube",
+   "name": "Veroll Sterling",
+   "text": "Travel films and how I work",
+   "url": "https://www.youtube.com/@Veroll925",
+   "star": true,
+   "count": null,
+   "on": true
+  },
+  {
+   "p": "youtube",
+   "name": "Wissen Laboratory",
+   "text": "Science in under a minute",
+   "url": "https://www.youtube.com/@wissenlaboratory",
+   "star": false,
+   "count": null,
+   "on": true
+  },
+  {
+   "p": "youtube",
+   "name": "Veroll Unfiltered",
+   "text": "Stories, dating, honest opinions",
+   "url": "https://www.youtube.com/@verollunfiltered",
+   "star": false,
+   "count": null,
+   "on": false
+  },
+  {
+   "p": "instagram",
+   "name": "@veroll925",
+   "text": "Private and travel",
+   "url": "https://www.instagram.com/veroll925/",
+   "star": false,
+   "count": 1533,
+   "on": true
+  },
+  {
+   "p": "instagram",
+   "name": "@fairprospect",
+   "text": "Photography",
+   "url": "https://www.instagram.com/fairprospect/",
+   "star": false,
+   "count": 8572,
+   "on": true
+  },
+  {
+   "p": "tiktok",
+   "name": "@veroll925",
+   "text": "Travel and life",
+   "url": "https://www.tiktok.com/@veroll925",
+   "star": false,
+   "count": null,
+   "on": true
+  },
+  {
+   "p": "tiktok",
+   "name": "@rollingcalf",
+   "text": "Gaming",
+   "url": "https://www.tiktok.com/@rollingcalf",
+   "star": false,
+   "count": null,
+   "on": true
+  },
+  {
+   "p": "twitch",
+   "name": "rollingcalf",
+   "text": "Live streams",
+   "url": "https://www.twitch.tv/rollingcalf",
+   "star": false,
+   "count": null,
+   "on": true
+  }
+ ],
+ "links": [
+  {
+   "name": "@fairprospect",
+   "text": "My photography on Instagram",
+   "url": "https://www.instagram.com/fairprospect/",
+   "img": "img/photo-capetown.webp",
+   "big": true,
+   "on": true
+  },
+  {
+   "name": "Melotwin",
+   "text": "My app: find people who love the same music as you.",
+   "url": "https://www.melotwin.com/",
+   "img": "img/melotwin.webp",
+   "big": false,
+   "on": true
+  }
+ ],
+ "shop": [
+  {
+   "name": "Quick Edits",
+   "text": "Premiere Pro plugin",
+   "price": "7 days free",
+   "url": "https://www.fairprospect.de/en/product-page/sapphire-quick-edits",
+   "img": "img/shop-quick.webp",
+   "on": true
+  },
+  {
+   "name": "LUT Bundle",
+   "text": "Three cinematic looks",
+   "price": "€49.95",
+   "url": "https://www.fairprospect.de/en/product-page/sapphire-bundle",
+   "img": "img/shop-lut.webp",
+   "on": true
+  },
+  {
+   "name": "Fly-Through",
+   "text": "Premiere Pro template",
+   "price": "Free",
+   "url": "https://www.fairprospect.de/en/product-page/sapphire-fly-through-template",
+   "img": "img/shop-fly.webp",
+   "on": true
+  }
+ ]
 }

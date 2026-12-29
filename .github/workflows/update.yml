@@ -17,9 +17,9 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json index.html
+          git add data.json index.html config.json
           git diff --cached --quiet || (git commit -m "Zahlen und Videos aktualisiert" && git push)
-      - run: mkdir _site && cp -r index.html privacy.html archivo.woff2 img thumbs _site/
+      - run: mkdir _site && cp -r index.html admin.html privacy.html config.json page.js page.css glow.css fonts img thumbs _site/
       - uses: actions/upload-pages-artifact@v3
       - id: d
         uses: actions/deploy-pages@v4

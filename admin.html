@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Edit my link page</title><link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="glow.css">
+<style>
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:bagel;src:url(fonts/bagel.woff2)}@font-face{font-family:climate;src:url(fonts/climate.woff2)}@font-face{font-family:dela;src:url(fonts/dela.woff2)}@font-face{font-family:glitch;src:url(fonts/glitch.woff2)}@font-face{font-family:wet;src:url(fonts/wet.woff2)}@font-face{font-family:shrikhand;src:url(fonts/shrikhand.woff2)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#161616;color:#f6f4f2;font:16px/1.45 Onest,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:#2b2b2e;border-radius:12px;min-height:44px;padding:0 14px}
+h1,h2,p{margin:0}h1{font-size:26px;line-height:1.1}h2{font-size:19px;margin:26px 0 10px}small,.mu{color:#b4b0ae}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #c0ea4a;outline-offset:2px}
+input:not([type=checkbox]){width:100%;min-height:46px;border-radius:12px;border:1px solid #47474d;background:#1f1f21;padding:0 12px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#c0ea4a}
+label{display:block;font-size:14px;color:#cfcac7}label input{margin-top:4px;color:#f6f4f2;font-size:16px}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}label.ck input{margin:0}
+.go{background:#c0ea4a;color:#101600;font-weight:700}.go:disabled{background:#2b2b2e;color:#999;cursor:default}
+#login{max-width:360px;margin:auto;padding:12vh 20px;display:grid;gap:14px}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 430px}
+#ed{display:flex;flex-direction:column;height:100%;min-height:0}
+header{display:flex;gap:8px;align-items:center;padding:14px 20px;border-bottom:1px solid #333}header h1{flex:1}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}nav button{flex:none}nav [aria-selected=true]{background:#fff;color:#111}
+#msg{padding:0 20px;min-height:24px;color:#c0ea4a;font-size:15px}#msg.bad{color:#ff8a75}
+#pane{flex:1;overflow:auto;padding:6px 20px 60px}#pane>div{max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:#fff;color:#111}.chips i{display:inline-block;width:20px;height:20px;border-radius:7px;margin-right:8px;vertical-align:-4px}
+.it{background:#222224;border-radius:20px;padding:14px;margin-bottom:12px;display:grid;gap:10px}.it.off{opacity:.6}
+.top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.top b{flex:1;overflow-wrap:anywhere}.top img{width:52px;height:52px;object-fit:cover;border-radius:12px;background:#444}.top button{width:44px;padding:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bar{margin-bottom:12px}.bar div{display:flex;justify-content:space-between;gap:10px}.bar i{display:block;height:8px;border-radius:4px;background:#c0ea4a;min-width:4px}.big{display:flex;gap:40px;margin:16px 0}.big b{font-size:48px;line-height:1;display:block}
+#pv{padding:20px;display:grid;place-items:center;background:#0e0e0f}#pv iframe{width:390px;height:min(100%,844px);border:0;border-radius:40px;box-shadow:0 0 0 8px #000,0 0 0 10px #47474d}
+#eye{display:none}
+@media(max-width:900px){#app{grid-template-columns:1fr}#pv{display:none;position:fixed;inset:0;z-index:5;padding:0}#pv.on{display:block}#pv iframe{width:100%;height:100%;border-radius:0;box-shadow:none}#eye{display:block;position:fixed;right:16px;bottom:16px;z-index:6;background:#fff;color:#111;font-weight:700;border-radius:99px;padding:0 20px}header{padding:12px 16px;flex-wrap:wrap}header h1{display:none}header .go{flex:1}}
+</style></head><body>
+<form id="login" hidden><h1>Edit my link page</h1><label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="10" required></label><button class="go">Log in</button><button type="button" id="new">First time: create my login</button><p id="lm" role="status" class="mu"></p></form>
+<div id="app" hidden><section id="ed"><header><h1>My link page</h1><button id="undo" disabled>Undo</button><button id="out">Log out</button><button id="save" class="go" disabled>Save and publish</button></header><nav role="tablist" id="nav"></nav><p id="msg" role="status"></p><div id="pane"><div id="body"></div></div></section>
+<section id="pv" aria-label="Live preview"><iframe id="fr" title="Preview of your page" src="./?preview"></iframe></section><button id="eye">Preview</button></div>
+<script src="page.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),{esc,src}=VL,KEY='vl-login'
+let me=null,cfg,saved,hist=[],tab='look',timer
+const store=v=>{me=v;try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch{}}
+const call=async(path,o={})=>{const r=await fetch(VL.api+path,{...o,headers:{apikey:VL.key,...(me?{authorization:'Bearer '+me.access_token}:{}),...(o.body&&typeof o.body==='string'?{'content-type':'application/json'}:{}),...o.headers}});const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error(j?.msg||j?.message||j?.error_description||'Something went wrong'),{status:r.status});return j}
+const take=j=>store({access_token:j.access_token,refresh_token:j.refresh_token,until:Date.now()+j.expires_in*1000-60000})
+const fresh=async()=>{if(me&&Date.now()>me.until){try{const rt=me.refresh_token;me=null;take(await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:rt})}))}catch(e){if(e.status)store(null);show();throw new Error('Please log in again.')}}}
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''}
+const push=()=>$('fr').contentWindow?.postMessage({cfg},location.origin)
+const dirty=()=>JSON.stringify(cfg)!==saved
+const sync=()=>{$('save').disabled=!dirty();$('undo').disabled=!hist.length;clearTimeout(timer);timer=setTimeout(push,200)}
+let last='',lastT=0
+// Tippen im selben Feld zählt als ein Schritt
+const change=(fn,key='')=>{if(!key||key!==last||Date.now()-lastT>3000)hist.push(JSON.stringify(cfg));last=key;lastT=Date.now();fn();sync()}
+
+const F={accounts:[['name','Name'],['text','Label, like Travel or Gaming'],['url','Link']],links:[['name','Title'],['text','Text'],['url','Link']],shop:[['name','Title'],['text','Text'],['price','Price'],['url','Link']],photos:[]}
+const NEW={accounts:()=>({p:'instagram',name:'New channel',text:'',url:'https://',star:false,count:null,on:true}),links:()=>({name:'New link',text:'',url:'https://',img:'',big:false,on:true}),shop:()=>({name:'New product',text:'',price:'',url:'https://',img:'',on:true})}
+const list=k=>`${(cfg[k]??=[]).map((x,i)=>`<div class="it${x.on?'':' off'}"><div class="top">${'img'in x?`<img src="${src(x.img)}" alt="">`:''}<b>${k==='photos'?'Photo '+(i+1):esc((x.p?VL.platforms[x.p]+': ':'')+x.name)}</b><button data-a="up" data-k="${k}" data-i="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-a="down" data-k="${k}" data-i="${i}" aria-label="Move down" ${i<cfg[k].length-1?'':'disabled'}>↓</button><button data-a="del" data-k="${k}" data-i="${i}" aria-label="Delete">✕</button></div>
+${k==='accounts'?`<div class="chips">${Object.entries(VL.platforms).map(([p,n])=>`<button data-a="p" data-k="${k}" data-i="${i}" data-v="${p}" aria-pressed="${p===x.p}">${n}</button>`).join('')}</div>`:''}
+<div class="two">${F[k].map(([f,n])=>`<label>${n}<input id="${k}-${i}-${f}" data-k="${k}" data-i="${i}" data-f="${f}" value="${esc(x[f])}" maxlength="300"></label>`).join('')}${k==='accounts'?`<label>Followers by hand (empty = automatic, not for Instagram)<input id="${k}-${i}-count" type="number" min="0" data-k="${k}" data-i="${i}" data-f="count" value="${x.count??''}"></label>`:''}</div>
+<div class="top"><label class="ck"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="on" ${x.on?'checked':''}>Show on page</label>${k==='accounts'&&x.p==='youtube'?`<label class="ck"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="star" ${x.star?'checked':''}>Put in focus with latest film</label>`:''}${k==='links'?`<label class="ck"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="big" ${x.big?'checked':''}>Large picture</label>`:''}${k==='photos'?`<label class="ck"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="cut" ${x.cut?'checked':''}>Cut-out on glowing colour</label>`:''}${'img'in x?`<label class="ck" style="cursor:pointer;text-decoration:underline">Change picture<input type="file" accept="image/*" data-up="${k}" data-i="${i}" hidden></label>`:''}</div></div>`).join('')}`
+const chips=(k,o,f)=>`<div class="chips">${Object.entries(o).map(([v,n])=>`<button data-a="set" data-f="${k}" data-v="${v}" aria-pressed="${cfg[k]===v}" ${f?`style="font-family:${v}"`:''}>${Array.isArray(n)?`<i style="background:${n[1]}"></i>${n[0]}`:n}</button>`).join('')}</div>`
+const add=(k,t)=>`<button class="go" data-a="add" data-k="${k}">${t}</button>`
+const T={look:['Look',()=>`<h2>Layout</h2>${chips('layout',VL.layouts)}<h2>Colour</h2>${chips('color',VL.colors)}<h2>Name font</h2>${chips('font',VL.fonts,1)}`],
+photos:['Photos',()=>`<h2>Your swipe photos</h2>${list('photos')}<label class="go" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-size:16px;color:#101600;cursor:pointer">Add a photo<input type="file" accept="image/*" data-up="photos" hidden></label>`],
+accounts:['Channels',()=>`<h2>Your channels</h2><p class="mu" style="margin-bottom:12px">The page groups them by platform. New videos and follower numbers load twice a day.</p>${list('accounts')}${add('accounts','Add a channel')}`],
+links:['Links',()=>`<h2>More links</h2>${list('links')}${add('links','Add a link')}`],
+shop:['Shop',()=>`<h2>Shop</h2>${list('shop')}${add('shop','Add a product')}`],
+text:['Texts',()=>`<h2>Texts</h2><div class="two">${[['first','First name'],['last','Last name'],['followers','Line under the total'],['email','Contact email']].map(([f,n])=>`<label>${n}<input id="t-${f}" data-t="${f}" value="${esc(cfg[f])}" maxlength="100"></label>`).join('')}</div>`],
+stats:['Numbers',()=>`<h2>Visits and clicks</h2><div class="chips">${[[1,'24 hours'],[7,'7 days'],[30,'30 days'],[3650,'All time']].map(([d,n])=>`<button data-a="days" data-v="${d}" aria-pressed="${d===days}">${n}</button>`).join('')}</div><div id="st" class="mu">Loading …</div>`]}
+let days=7
+const bars=l=>l.length?l.map(r=>`<div class="bar"><div><span>${esc(r.k)}</span><b>${+r.n}</b></div><i style="width:${r.n/l[0].n*100}%"></i></div>`).join(''):'<p class="mu">Nothing yet.</p>'
+const stats=async()=>{const d=days;try{await fresh();const s=await call('/rest/v1/rpc/stats',{method:'POST',body:JSON.stringify({days:d})});if(d===days&&$('st'))$('st').innerHTML=`<div class="big"><span><b>${+s.views}</b>visits</span><span><b>${+s.clicks}</b>clicks</span></div><h2>Most clicked</h2>${bars(s.links)}<h2>Where visitors come from</h2>${bars(s.sources)}`}catch(e){if($('st'))$('st').textContent=e.message}}
+const draw=()=>{$('nav').innerHTML=Object.entries(T).map(([k,[n]])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('');$('body').innerHTML=T[tab][1]();if(tab==='stats')stats()}
+
+const shrink=async file=>{const b=await createImageBitmap(file),s=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const to=(t,q)=>new Promise(r=>c.toBlob(r,t,q));let o=await to('image/webp',.84);if(o.type!=='image/webp')o=await to(/png|webp/.test(file.type)?'image/png':'image/jpeg',.86);return o}
+const upload=async(file,k,i)=>{say('Uploading picture …');try{await fresh();const b=await shrink(file),n=crypto.randomUUID()+'.'+b.type.split('/')[1];await call('/storage/v1/object/img/'+n,{method:'POST',body:b,headers:{'content-type':b.type}});const img=VL.api+'/storage/v1/object/public/img/'+n;change(()=>i==null?cfg[k].push({img,cut:false,on:true}):cfg[k][i].img=img);draw();say('Picture added. Save to publish it.')}catch(e){say('Picture not uploaded: '+e.message,1)}}
+
+$('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;draw();$('pane').scrollTop=0}}
+$('body').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,f,v}=b.dataset,i=+b.dataset.i,l=cfg[k]
+  if(a==='days'){days=+v;return draw()}
+  change(()=>{if(a==='set')cfg[f]=v;if(a==='p')l[i].p=v;if(a==='add')l.push(NEW[k]());if(a==='del')l.splice(i,1);if(a==='up')l.splice(i-1,0,l.splice(i,1)[0]);if(a==='down')l.splice(i+1,0,l.splice(i,1)[0])});draw();if(a==='del')say('Deleted. Undo brings it back.')}
+$('body').oninput=e=>{const x=e.target,{k,f,t}=x.dataset;if(x.type==='file')return;if(t)change(()=>cfg[t]=x.value,t);else if(k)change(()=>cfg[k][+x.dataset.i][f]=x.type==='checkbox'?x.checked:f==='count'?(x.value===''?null:Math.max(0,+x.value)):x.value.trim(),x.type==='checkbox'?'':x.id)}
+$('body').onchange=e=>{const x=e.target;if(x.type==='file'&&x.files[0])upload(x.files[0],x.dataset.up,x.dataset.i==null?null:+x.dataset.i);else if(x.type==='checkbox')draw()}
+$('undo').onclick=()=>{cfg=JSON.parse(hist.pop());last='';draw();sync();say('')}
+$('save').onclick=async()=>{const all=[...cfg.accounts,...cfg.links,...cfg.shop].filter(x=>x.on),bad=all.find(x=>!/^(https:\/\/|mailto:)\S+\.\S+/.test(x.url));if(bad)return say(`The link of "${bad.name}" isn't complete. It must start with https://`,1)
+  const body=JSON.stringify(cfg);$('save').disabled=true;say('Saving …')
+  try{await fresh();await call('/rest/v1/site?on_conflict=id',{method:'POST',body:JSON.stringify({id:1,config:cfg,updated_at:new Date().toISOString()}),headers:{prefer:'resolution=merge-duplicates,return=minimal'}});saved=body;say('Saved. Your page is updated.')}
+  catch(e){say(e.status===403||e.status===401?'This login is not allowed to change the page yet.':'Not saved: '+e.message,1)}sync()}
+$('eye').onclick=()=>{$('eye').textContent=$('pv').classList.toggle('on')?'Back to editing':'Preview'}
+$('fr').onload=()=>cfg&&push()
+$('out').onclick=async()=>{if(dirty()&&$('out').textContent==='Log out'){$('out').textContent='Discard changes?';return}await call('/auth/v1/logout?scope=local',{method:'POST'}).catch(()=>{});store(null);saved=JSON.stringify(cfg);location.reload()}
+addEventListener('beforeunload',e=>{if(cfg&&dirty())e.preventDefault()})
+$('login').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Logging in …';try{take(await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})}));$('pw').value='';show()}catch(x){$('lm').textContent=x.message}}
+$('new').onclick=async()=>{if(!$('login').reportValidity())return;try{const j=await call('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});if(j.access_token){take(j);show()}else $('lm').textContent='Check your email and tap the link inside. Then log in here.'}catch(x){$('lm').textContent=x.message}}
+const show=async()=>{$('login').hidden=!!me;$('app').hidden=!me;if(!me||cfg)return;try{await fresh();const[r]=await call('/rest/v1/site?id=eq.1&select=config');cfg=r?.config??await(await fetch('config.json')).json();saved=JSON.stringify(cfg);draw();sync()}catch(e){say('Could not load your page: '+e.message,1)}}
+try{me=JSON.parse(localStorage.getItem(KEY))}catch{}
+show()
+}
+</script></body></html>
