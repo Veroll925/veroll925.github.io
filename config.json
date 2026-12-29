@@ -102,9 +102,19 @@
    "name": "@fairprospect",
    "text": "My photography on Instagram",
    "url": "https://www.instagram.com/fairprospect/",
-   "img": "img/photo-capetown.webp",
+   "img": "img/foto-camel.webp",
    "big": true,
-   "on": true
+   "on": true,
+   "pics": [
+    "img/foto-glow.webp",
+    "img/foto-camel.webp",
+    "img/foto-paris.webp",
+    "img/foto-pink.webp",
+    "img/foto-hotel.webp",
+    "img/foto-mono.webp",
+    "img/foto-wheel.webp",
+    "img/foto-sea.webp"
+   ]
   },
   {
    "name": "Melotwin",
