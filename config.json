@@ -1,0 +1,12 @@
+{
+  "_hilfe": "layout pro YouTube-Kanal: player, carousel, cards, grid oder row. Instagram-Zahlen von Hand pflegen, der Rest kommt täglich automatisch.",
+  "url": "https://veroll925.github.io/",
+  "followers": {
+    "instagram": { "veroll925": 1533, "fairprospect": 8572 }
+  },
+  "channels": [
+    { "id": "UCB2aloydMFoZWDIXXyGspOQ", "key": "vlog", "name": "Veroll Sterling", "url": "https://www.youtube.com/@Veroll925", "text": "Travel films, concerts and how I work", "layout": "player" },
+    { "id": "UCamtNF0oPaaxSamStcWI5fQ", "key": "wissen", "name": "Wissen Laboratory", "url": "https://www.youtube.com/@wissenlaboratory", "text": "Science in under a minute", "layout": "carousel" },
+    { "id": "UC0h0OTgbfOrqC5mtMm1_6Iw", "key": "unfiltered", "name": "Veroll Unfiltered", "url": "https://www.youtube.com/@verollunfiltered", "text": "Stories, dating, honest opinions", "layout": "row" }
+  ]
+}
